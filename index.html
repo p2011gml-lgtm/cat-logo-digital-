@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909"><title>ATELIÊ — Catálogo Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">NOVA COLEÇÃO DISPONÍVEL · PEÇAS SELECIONADAS PARA VOCÊ</div>
+<header class="header">
+  <a class="brand" href="#"><span class="brand-mark">A</span><span><b>ATELIÊ</b><small>MODA & ESTILO</small></span></a>
+  <nav><a href="#colecao">Coleção</a><a href="#looks">Monte seu look</a><a href="#sobre">A loja</a></nav>
+  <button class="bag" id="openBag">Minha seleção <span id="bagCount">0</span></button>
+  <button class="hamb" id="hamb">☰</button>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><p class="eyebrow">COLEÇÃO · 2026</p><h1>Vista sua<br><em>essência.</em></h1><p>Peças que traduzem personalidade. Descubra a coleção e encontre combinações que são a sua cara.</p><a class="primary" href="#colecao">EXPLORAR COLEÇÃO <span>↗</span></a></div>
+ <div class="hero-photo"><img src="https://images.unsplash.com/photo-153910천?auto=format&fit=crop&w=1200&q=85" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85'" alt="Editorial de moda"><div class="hero-stamp">NOVA<br>COLEÇÃO<br><b>01 / 26</b></div></div>
+ <div class="hero-bottom"><span>CURADORIA AUTORAL</span><span>QUALIDADE · CONFORTO · IDENTIDADE</span><span>01 — 04</span></div>
+</section>
+<section class="intro" id="sobre"><p class="eyebrow">MAIS QUE ROUPAS</p><h2>Seu estilo. Suas escolhas.<br><em>Seu momento.</em></h2><p>Uma seleção feita para acompanhar você em todos os momentos.</p></section>
+<section class="catalog" id="colecao">
+ <div class="section-head"><div><p class="eyebrow">DESCUBRA SEU PRÓXIMO FAVORITO</p><h2>A coleção</h2></div><span id="productTotal">06 PEÇAS</span></div>
+ <div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Feminino">Feminino</button><button class="filter" data-cat="Masculino">Masculino</button><button class="filter" data-cat="Acessórios">Acessórios</button></div><div class="search-sort"><input id="search" placeholder="Buscar peça..."><select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div></div>
+ <div class="grid" id="products"></div>
+</section>
+<section class="look-builder" id="looks"><div class="builder-copy"><p class="eyebrow">CRIE SUA COMBINAÇÃO</p><h2>Monte o look<br><em>do seu jeito.</em></h2><p>Escolha suas peças favoritas, combine estilos e envie sua seleção diretamente para a nossa equipe.</p><button class="outline" id="clearLook">LIMPAR SELEÇÃO</button></div><div class="builder-panel"><div class="builder-top"><span>SEU LOOK</span><span id="lookQty">0 ITENS</span></div><div id="lookItems" class="look-items"><div class="empty">Sua seleção aparecerá aqui.<br>Explore a coleção e adicione suas peças.</div></div><div class="builder-total"><span>Valor estimado</span><b id="total">R$ 0,00</b></div><button class="primary full" id="sendOrder">ENVIAR LOOK PELO WHATSAPP ↗</button><small>Confirmação de tamanhos e disponibilidade feita pela loja.</small></div></section>
+<section class="newsletter"><p class="eyebrow">ATENDIMENTO PERSONALIZADO</p><h2>Encontrou seu estilo?</h2><p>Fale com nossa equipe e tire suas dúvidas sobre tamanhos, cores e disponibilidade.</p><a class="primary" id="talkStore" href="#">FALAR COM A LOJA ↗</a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">A</span><span><b>ATELIÊ</b><small>MODA & ESTILO</small></span></a><span>© 2026 ATELIÊ. TODOS OS DIREITOS RESERVADOS.</span><button id="adminOpen">Área da loja</button></footer>
+<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3>Sua seleção</h3><button class="x" id="closeBag">×</button></div><div id="bagItems" class="bag-items"></div><div class="drawer-foot"><div class="builder-total"><span>Total estimado</span><b id="bagTotal">R$ 0,00</b></div><button class="primary full" id="sendBag">FINALIZAR NO WHATSAPP ↗</button></div></aside>
+<div class="modal" id="productModal"><button class="x modal-x" id="closeProduct">×</button><div id="productDetail"></div></div>
+<div class="modal admin-modal" id="adminModal"><button class="x modal-x" id="closeAdmin">×</button><p class="eyebrow">PAINEL DEMONSTRATIVO</p><h2>Gestão da loja</h2><p class="muted">Adicione produtos ao catálogo. As alterações ficam salvas neste navegador.</p><form id="productForm"><label>Nome da peça<input required name="name" placeholder="Ex.: Camisa de linho"></label><div class="form-row"><label>Preço (R$)<input required name="price" type="number" min="0" step=".01"></label><label>Categoria<select name="category"><option>Feminino</option><option>Masculino</option><option>Acessórios</option></select></label></div><label>URL da imagem<input required name="image" type="url" placeholder="https://..."></label><label>Descrição<input name="description" placeholder="Detalhes da peça"></label><button class="primary full">ADICIONAR AO CATÁLOGO</button></form><div class="admin-list" id="adminList"></div><p class="tiny">Demonstração: painel sem autenticação e sem banco de dados. Para uso comercial, configurar acesso seguro e armazenamento online.</p></div>
+<script src="script.js"></script>
+</body></html>
